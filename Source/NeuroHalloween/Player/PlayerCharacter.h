@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "PlayerCharacter.generated.h"
+class ABaseRooms;
 class ACustomPlayerController;
 class USphereComponent;
 UCLASS()
@@ -31,9 +32,12 @@ public:
 	void Move(FVector2D InputDirection) const;
 	UFUNCTION()
 	void Action(bool bAction);
+	UFUNCTION()
+	void CrouchAction(bool bAttemptCrouch);
 	UFUNCTION(BlueprintCallable, Category = CameraMovement)
 	void NewRoom(ABaseRooms* NewRoom);
 
+	
 	FVector RoomForwardVector;
 	FVector RoomRightVector;
 

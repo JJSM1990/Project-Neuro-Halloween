@@ -6,6 +6,9 @@
 #include "EnemyFiniteStateMachineBase.generated.h"
 
 
+class AEnemyBasePawn;
+class UBlackboardComponent;
+class AEnemyAIBaseController;
 /**
  * 
  */
@@ -24,5 +27,16 @@ public:
 	virtual void StateMachineTick(float deltaTime);
 	
 	virtual bool StateMachineExitConditions(EFiniteStatesEnum &NewState);
+	
+	virtual void StateMachineControllerCapture(AEnemyAIBaseController* Controller);
+	
+	UPROPERTY()
+	AEnemyAIBaseController* AIController;
+	
+	UPROPERTY()
+	UBlackboardComponent* Blackboard;
+	
+	UPROPERTY()
+	AEnemyBasePawn* EnemyCharacter;
 	
 };

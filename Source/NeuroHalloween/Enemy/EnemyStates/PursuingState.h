@@ -13,4 +13,21 @@ UCLASS()
 class NEUROHALLOWEEN_API UPursuingState : public UEnemyFiniteStateMachineBase
 {
 	GENERATED_BODY()
+	bool StateMachineExitConditions(EFiniteStatesEnum& NewState);
+	
+	virtual void StateMachineEnter() override;
+	
+	virtual void StateMachineExit() override;
+	
+	virtual void StateMachineTick(float deltaTime) override;
+	
+	virtual void StateMachineControllerCapture(AEnemyAIBaseController* Controller) override;
+	void PlayerLostTimerComplete();
+
+	float PlayerLostCountdown;
+	
+	bool SwitchToInvestigate;
+	bool PlayerLost;
+	
+	FTimerHandle PlayerLostTimerHandle;
 };

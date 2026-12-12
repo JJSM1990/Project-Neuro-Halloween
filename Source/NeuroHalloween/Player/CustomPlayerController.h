@@ -3,12 +3,11 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "InputActionValue.h"
-#include "Components/BoxComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "CustomPlayerController.generated.h"
 
 
+struct FInputActionValue;
 class ABaseRooms;
 //Forward Declares
 class UInputMappingContext;
@@ -18,6 +17,7 @@ class AGameCameraZoom;
 //Delegate declaration 
 DECLARE_DELEGATE_OneParam(FMovementDelegate, FVector2D);
 DECLARE_DELEGATE_OneParam(FActionDelegate, bool);
+DECLARE_DELEGATE_OneParam(FCrouchDelegate, bool);
 
 UCLASS()
 
@@ -29,10 +29,11 @@ class NEUROHALLOWEEN_API ACustomPlayerController : public APlayerController
 	virtual void SetupInputComponent() override;
 	void MoveInput(const FInputActionValue& value);
 	void ActionInput(const FInputActionValue& value);
+	void CrouchInput(const FInputActionValue& value);
 	
 public:
 	
-	void NewRoomEntered(ABaseRooms* room);
+	void NewRoomEntered(ABaseRooms* room) const;
 
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = InputActions)
 	UInputMappingContext* DefaultMappingContext;
@@ -42,10 +43,13 @@ public:
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = InputActions)
 	UInputAction* IAAction;
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = InputActions)
+	UInputAction* IACrouch;
 
 	FMovementDelegate MovementDelegate;
-
 	FActionDelegate ActionDelegate;
+	FCrouchDelegate CrouchDelegate;
 
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	AGameCameraZoom* CameraActor;

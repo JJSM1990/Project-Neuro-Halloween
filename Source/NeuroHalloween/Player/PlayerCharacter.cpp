@@ -5,10 +5,8 @@
 
 #include "CustomPlayerController.h"
 #include "NeuroHalloween/Objects/IInteractableObject.h"
-#include "Animation/AnimInstanceProxy.h"
 #include "Components/SphereComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
-#include "Kismet/KismetSystemLibrary.h"
 #include "NeuroHalloween/Rooms/BaseRooms.h"
 
 
@@ -32,6 +30,7 @@ void APlayerCharacter::BeginPlay()
 	{
 		GameController->MovementDelegate.BindUObject(this, &APlayerCharacter::Move);
 		GameController->ActionDelegate.BindUObject(this, &APlayerCharacter::Action);
+		GameController->CrouchDelegate.BindUObject(this, &APlayerCharacter::CrouchAction);
 	}
 }
 
@@ -76,11 +75,21 @@ void APlayerCharacter::Action(bool bAction)
 	}
 }
 
+void APlayerCharacter::CrouchAction(bool bAttemptCrouch)
+{
+	if (bAttemptCrouch)
+	{
+		Crouch();
+	} else if (!bAttemptCrouch)
+	{
+		UnCrouch();
+	}
+}
+
 void APlayerCharacter::NewRoom(ABaseRooms* NewRoom)
 {
 	if (GameController == nullptr)
 	{
-		UE_LOG(LogTemp, Error, TEXT("GAMECONTROLLER NULLPTR"))
 		return;
 	}
 	FTransform newTransform = NewRoom->GetActorTransform();

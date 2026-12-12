@@ -13,4 +13,7 @@ UCLASS()
 class NEUROHALLOWEEN_API UDefaultState : public UEnemyFiniteStateMachineBase
 {
 	GENERATED_BODY()
+	bool StateMachineExitConditions(EFiniteStatesEnum& NewState);
+	virtual void StateMachineEnter() override;
+	virtual void StateMachineExit() override;
 };

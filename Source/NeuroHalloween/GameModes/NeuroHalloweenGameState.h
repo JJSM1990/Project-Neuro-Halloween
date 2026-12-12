@@ -34,6 +34,9 @@ public:
 	ABaseRooms* ProvideRoomLowestSuspicion();
 	UFUNCTION(BlueprintCallable)
 	ABaseRooms* ProvideNewRoomLowestSuspicion(ABaseRooms* currentRoom);
+	UFUNCTION(BlueprintCallable)
+	void PopPushRoomInRegistry(ABaseRooms* Room);
+	
 
 
 

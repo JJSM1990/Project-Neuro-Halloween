@@ -107,3 +107,9 @@ ABaseRooms* ANeuroHalloweenGameState::ProvideNewRoomLowestSuspicion(ABaseRooms* 
 	}
 	return currentChosenRoom;
 }
+
+void ANeuroHalloweenGameState::PopPushRoomInRegistry(ABaseRooms* Room)
+{
+	RegisteredRooms.Remove(Room);
+	RegisteredRooms.Add(Room);
+}

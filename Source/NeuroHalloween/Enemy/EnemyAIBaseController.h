@@ -25,6 +25,13 @@ public:
 	
 	virtual void Tick(float DeltaTime) override;
 	
+	UFUNCTION()
+	void SetPlayerSpottedBBValue(bool bPlayerSpotted);
+	void SetLastKnownLocation(FVector LastKnowLocation);
+	void SetPlayerInBlackboard(AActor* Player);
+	FVector GetBBTargetLocation() const;
+
+	UBlackboardComponent* GetBlackboardComponent() const;
 
 protected:
 	

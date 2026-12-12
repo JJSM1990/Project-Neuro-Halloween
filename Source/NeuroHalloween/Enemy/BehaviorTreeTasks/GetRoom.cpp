@@ -27,6 +27,10 @@ ABaseRooms* UGetRoom::GetHighSuspicionRoomAlternating(AActor* Owner, AAIControll
 	ABaseRooms* OldRoom = GetCurrentRoom(Controller);
 	ANeuroHalloweenGameState* GameState = Cast<ANeuroHalloweenGameState>(Owner -> GetWorld() -> GetGameState());
 	ABaseRooms* NewRoom = GameState -> ProvideNewRoomHighestSuspicion(OldRoom);
+	if (NewRoom == OldRoom)
+	{
+		NewRoom = GetRandomRoom(Owner);
+	}
 	return NewRoom;
 }
 ABaseRooms* UGetRoom::GetLowestSuspicionRoom(AActor* Owner, AAIController* Controller)

@@ -7,8 +7,7 @@
 #include "GameCamera.h"
 #include "GameCameraZoom.h"
 #include "PlayerCharacter.h"
-#include "Camera/CameraActor.h"
-#include "NeuroHalloween/Rooms/BaseRooms.h"
+
 
 void ACustomPlayerController::BeginPlay()
 {
@@ -34,7 +33,11 @@ void ACustomPlayerController::SetupInputComponent()
 		EnhancedInput->BindAction(IAMove, ETriggerEvent::Canceled, this , &ACustomPlayerController::MoveInput);
 
 		EnhancedInput->BindAction(IAAction, ETriggerEvent::Started, this , &ACustomPlayerController::ActionInput);
-		EnhancedInput->BindAction(IAMove, ETriggerEvent::Canceled, this , &ACustomPlayerController::ActionInput);
+		EnhancedInput->BindAction(IAAction, ETriggerEvent::Canceled, this , &ACustomPlayerController::ActionInput);
+		
+		EnhancedInput->BindAction(IACrouch, ETriggerEvent::Started, this, &ACustomPlayerController::CrouchInput);
+		EnhancedInput->BindAction(IACrouch, ETriggerEvent::Completed, this, &ACustomPlayerController::CrouchInput);
+		
 	}
 	
 }
@@ -44,19 +47,23 @@ void ACustomPlayerController::MoveInput(const FInputActionValue &value)
 	MovementDelegate.Execute(InputDirection);
 }
 
-void ACustomPlayerController::ActionInput(const FInputActionValue &value)
+void ACustomPlayerController::ActionInput(const FInputActionValue &value) 
 {
 	bool bAction = value.Get<bool>();
 	ActionDelegate.Execute(bAction);
 }
 
-void ACustomPlayerController::NewRoomEntered(ABaseRooms* newRoom)
+void ACustomPlayerController::NewRoomEntered(ABaseRooms* newRoom) const
 {
 	if (CameraActor == nullptr)
 	{
-		UE_LOG(LogTemp, Error, TEXT("CameraActor NULLPTR"))
 		return;
 	}
-	UE_LOG(LogTemp, Warning, TEXT("Calling GameCamera"))
 		CameraActor->UpdatePosition(newRoom);
+}
+
+void ACustomPlayerController::CrouchInput(const FInputActionValue &value) 
+{
+	bool bAttemptCrouch = value.Get<bool>();
+	CrouchDelegate.ExecuteIfBound(bAttemptCrouch);
 }

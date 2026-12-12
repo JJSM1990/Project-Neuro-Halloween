@@ -23,7 +23,6 @@ void AGameCameraZoom::Tick(float DeltaTime)
 	Super::Tick(DeltaTime);
 	DistanceToPlayerFromCamera = (GetActorLocation() - PlayerLocation).Length();
 	UpdateCameraZoom(DistanceToPlayerFromCamera, MinimumDistanceForZoom, DistanceForMaximumZoom, MaximumFieldOfViewLoss, InitialFieldOfView, CameraComp, DeltaTime);
-	UE_LOG(LogTemp, Display, TEXT("FOV: %f"), CameraComp->FieldOfView);
 }
 
 void AGameCameraZoom::UpdatePosition(ABaseRooms* NewRoom)
@@ -34,7 +33,6 @@ void AGameCameraZoom::UpdatePosition(ABaseRooms* NewRoom)
 
 void AGameCameraZoom::UpdateCameraZoom(float distanceToPlayerFromCamera, float minimumDistance, float maximumDistance, float maxFOVChange, float initialFOV, UCameraComponent* camera, float deltaTime)
 {
-	
 	float distanceRatio;
 	
 	if (DistanceToPlayerFromCamera > minimumDistance)
@@ -48,7 +46,4 @@ void AGameCameraZoom::UpdateCameraZoom(float distanceToPlayerFromCamera, float m
 	
 	float FOVLossTarget = maxFOVChange * distanceRatio;
 	camera->FieldOfView = UKismetMathLibrary::FInterpTo(camera->FieldOfView, initialFOV-FOVLossTarget, deltaTime, 2 );
-
-	
-	
 }

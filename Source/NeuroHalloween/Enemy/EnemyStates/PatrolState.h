@@ -13,4 +13,9 @@ UCLASS()
 class NEUROHALLOWEEN_API UPatrolState : public UEnemyFiniteStateMachineBase
 {
 	GENERATED_BODY()
+	bool StateMachineExitConditions(EFiniteStatesEnum& NewState);
+	
+	virtual void StateMachineEnter();
+	
+	virtual void StateMachineExit();
 };
